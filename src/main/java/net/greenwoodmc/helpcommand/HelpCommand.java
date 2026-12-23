@@ -54,7 +54,8 @@ public class HelpCommand extends JavaPlugin {
         }
 
         try {
-            Class.forName("org.spigotmc.SpigotConfig");
+            // check for the API we actually use; server internals like SpigotConfig get removed (Paper 26.x)
+            Class.forName("net.md_5.bungee.api.ChatColor");
         } catch (ClassNotFoundException ex) {
             getLogger().severe("To run Help Command, you need to install Spigot or a fork of Spigot");
             getLogger().severe("Download here: https://www.spigotmc.org/wiki/spigot-installation/.");
